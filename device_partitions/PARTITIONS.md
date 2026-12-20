@@ -8,19 +8,19 @@ inferred from on-disk magic bytes and embedded strings.
 |-----|------|-------|---------------------|
 | mmcblk0p1  | 1 MB    | no  | 1st-stage loader (ver 1.5.2, 2017/12/05) — fastboot/xloader |
 | mmcblk0p2  | 1 MB    | no  | U-boot env / bootargs (bootdelay=0, baudrate=115200, ipaddr=192.168.1.10) |
-| mmcblk0p3  | 32 MB   | no  | Android boot image (ANDROID!@0x2000, HiSilicon ADVCA signed) — boot or recovery |
+| mmcblk0p3  | 32 MB   | no  | recovery (Android boot image, ADVCA signed) (per blkdevparts order) |
 | mmcblk0p4  | 2 MB    | no  | deviceinfo/factory (serial HMW830212b, model EC6118SV5) |
 | mmcblk0p5  | 8 MB    | no  | baseparam (BASE_TABLE display/key params) |
-| mmcblk0p6  | 8 MB    | no  | fastboot/loader stage (98cv200, 2017) |
-| mmcblk0p7  | 6 MB    | no  | reserved (empty) |
-| mmcblk0p8  | 8 MB    | no  | logo (LOGO_TABLE boot logo) |
-| mmcblk0p9  | 8 MB    | no  | logobak (LOGO_TABLE) |
-| mmcblk0p10 | 16 MB   | ext4| /iwedia (middleware data) |
-| mmcblk0p11 | 32 MB   | no  | Android boot image (ANDROID!@0x2000, ADVCA signed) — boot or recovery |
-| mmcblk0p12 | 32 MB   | no  | reserved/spare (empty) |
-| mmcblk0p13 | 32 MB   | no  | ADVCA-signed image (recovery2 / backup kernel) |
-| mmcblk0p14 | 8 MB    | no  | reserved (empty) |
-| mmcblk0p15 | 4 MB    | no  | reserved (empty) |
+| mmcblk0p6  | 8 MB    | no  | pqparam (picture-quality tables, not code) (per blkdevparts order) |
+| mmcblk0p7  | 6 MB    | no  | nve (empty, 6 MB) (per blkdevparts order) |
+| mmcblk0p8  | 8 MB    | no  | logo (per blkdevparts order) |
+| mmcblk0p9  | 8 MB    | no  | logo2 (per blkdevparts order) |
+| mmcblk0p10 | 16 MB   | ext4| fastplay (per blkdevparts order) |
+| mmcblk0p11 | 32 MB   | no  | kernel (Android boot image, ADVCA signed) (per blkdevparts order) |
+| mmcblk0p12 | 32 MB   | no  | factory (per blkdevparts order) |
+| mmcblk0p13 | 32 MB   | no  | trustedcore (TEE image, ADVCA signed) (per blkdevparts order) |
+| mmcblk0p14 | 8 MB    | no  | apanic (per blkdevparts order) |
+| mmcblk0p15 | 4 MB    | no  | misc (per blkdevparts order) |
 | mmcblk0p16 | 1.5 GB  | ext4| /system |
 | mmcblk0p17 | 32 MB   | ext4| securestore |
 | mmcblk0p18 | 32 MB   | ext4| securestorebak |
@@ -40,3 +40,5 @@ Notes:
 - ADVCA = HiSilicon Advanced Conditional Access signed-image wrapper (8 KB header
   before the ANDROID! payload at 0x2000).
 - rpmb could not be imaged (RPMB is accessed via a special ioctl protocol, not plain dd).
+
+- Names above follow the `blkdevparts` order in the U-boot env / kernel cmdline (p1 fastboot, p2 bootargs, p3 recovery, p4 deviceinfo, p5 baseparam, p6 pqparam, p7 nve, ...). mtdblock0 is a NVRAM key/value store, not a bootloader. boot0/boot1 read back all zeros.

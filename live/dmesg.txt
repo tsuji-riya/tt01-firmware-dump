@@ -1,0 +1,485 @@
+[32m[15579.814473] [0m[33mtype=1400 audit(1797735130.382:83)[0m: avc: denied { open } for pid=15867 comm="dd" path="/dev/block/mmcblk0p22" dev="tmpfs" ino=7171 scontext=u:r:shell:s0 tcontext=u:object_r:hisi_block_device:s0 tclass=blk_file permissive=1
+[32m[15579.816097] [0m[33mtype=1400 audit(1797735130.382:84)[0m: avc: denied { ioctl } for pid=15867 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15581.587127] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15581.588118] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15591.630756] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15591.631811] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15601.674630] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15601.675725] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15611.679622] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15611.680660] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15621.723138] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15621.724134] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15631.766646] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15631.767659] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15638.793233] [0m[33mselinux[0m[31m: SELinux:  Could not stat /sys/devices/virtual/misc/uhid/0005:005D:0002.0004/input/input6/input6::numlock: No such file or directory.\x0a[0m
+[32m[15641.809758] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15641.810773] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15651.848995] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15651.852401] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15651.944853] [0m[33mtype=1400 audit(1797735130.382:84)[0m: avc: denied { ioctl } for pid=15867 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15651.945002] [0m[33mtype=1400 audit(1797735202.513:85)[0m: avc: denied { setattr } for pid=16049 comm="chmod" name="mmcblk0p22" dev="tmpfs" ino=7171 scontext=u:r:shell:s0 tcontext=u:object_r:hisi_block_device:s0 tclass=blk_file permissive=1
+[32m[15651.986194] [0m[33mtype=1400 audit(1797735202.513:85)[0m: avc: denied { setattr } for pid=16049 comm="chmod" name="mmcblk0p22" dev="tmpfs" ino=7171 scontext=u:r:shell:s0 tcontext=u:object_r:hisi_block_device:s0 tclass=blk_file permissive=1
+[32m[15651.986375] [0m[33mtype=1400 audit(1797735202.554:86)[0m: avc: denied { setattr } for pid=16050 comm="chmod" name="mmcblk0" dev="tmpfs" ino=49 scontext=u:r:shell:s0 tcontext=u:object_r:mmc_block_device:s0 tclass=blk_file permissive=1
+[32m[15661.893458] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15661.894581] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15664.198503] [0m[33mtype=1400 audit(1797735202.554:86)[0m: avc: denied { setattr } for pid=16050 comm="chmod" name="mmcblk0" dev="tmpfs" ino=49 scontext=u:r:shell:s0 tcontext=u:object_r:mmc_block_device:s0 tclass=blk_file permissive=1
+[32m[15664.198716] [0m[33mtype=1400 audit(1797735214.767:87)[0m: avc: denied { ioctl } for pid=16072 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15664.318833] [0m[33mtype=1400 audit(1797735214.767:87)[0m: avc: denied { ioctl } for pid=16072 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15664.319015] [0m[33mtype=1400 audit(1797735214.887:88)[0m: avc: denied { ioctl } for pid=16075 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15671.937320] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15671.938309] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15680.732887] [0m[33mtype=1400 audit(1797735214.887:88)[0m: avc: denied { ioctl } for pid=16075 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15680.733123] [0m[33mtype=1400 audit(1797735231.301:89)[0m: avc: denied { ioctl } for pid=16088 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15681.945715] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15681.946772] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15691.988549] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15691.989657] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15702.032013] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15702.033035] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15712.058261] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15712.059295] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15722.102373] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15722.104788] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15732.107401] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15732.108497] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15734.958495] [0m[33mtype=1400 audit(1797735231.301:89)[0m: avc: denied { ioctl } for pid=16088 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15734.958678] [0m[33mtype=1400 audit(1797735285.527:90)[0m: avc: denied { ioctl } for pid=16122 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[15742.123729] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15742.124727] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15752.127400] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15752.128551] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15762.171367] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15762.172654] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15772.212953] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15772.214150] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15782.256979] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15782.258263] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15792.301753] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15792.302953] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15798.383686] [0m[33minit[0m: computing context for service 'dhcpv6_ir_eth0'
+[32m[15798.385341] [0m[33minit[0m: starting service 'dhcpv6_ir_eth0'...
+[32m[15798.388499] [0m[33minit[0m[31m: property_set("ro.boottime.dhcpv6_ir_eth0", "15798350464424") failed: property already set[0m
+[32m[15799.030586] [0m[33minit[0m: Service 'dhcpv6_ir_eth0' (pid 16148) exited with status 0
+[32m[15799.033637] [0m[33minit[0m: Untracked pid 16156 exited with status 0
+[32m[15802.345548] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15802.346771] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15812.387944] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15812.389177] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15822.428847] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15822.429987] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15832.471896] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15832.473043] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15842.516128] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15842.517426] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15852.532865] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15852.533903] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15862.538473] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15862.539662] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15872.579684] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15872.580713] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15882.619844] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15882.620994] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15892.627651] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15892.628719] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15902.667325] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15902.668448] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15912.714370] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15912.715451] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15922.726614] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15922.727686] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15932.769230] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15932.770217] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15942.812559] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15942.813574] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15952.832670] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15952.833043] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15962.878213] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15962.879272] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15972.919615] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15972.920649] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15982.955213] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15982.955641] [0m[33mindex [0m: 1  switch_value : 1
+[32m[15992.980874] [0m[33mindex [0m: 0  switch_value : 0
+[32m[15992.981898] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16003.021511] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16003.022595] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16013.064000] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16013.065009] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16023.103943] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16023.105193] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16033.144311] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16033.145389] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16043.187576] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16043.188639] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16053.192775] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16053.193779] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16063.236553] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16063.237613] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16073.278505] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16073.279647] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16083.314855] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16083.315983] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16093.357898] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16093.358893] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16103.399269] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16103.399684] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16113.444711] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16113.445747] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16123.478824] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16123.479870] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16133.482673] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16133.483691] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16143.525645] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16143.526884] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16151.344351] [0m[33minit[0m: computing context for service 'dhcpv6_ir_eth0'
+[32m[16151.345346] [0m[33minit[0m: starting service 'dhcpv6_ir_eth0'...
+[32m[16151.348757] [0m[33minit[0m[31m: property_set("ro.boottime.dhcpv6_ir_eth0", "16151310396591") failed: property already set[0m
+[32m[16152.272853] [0m[33minit[0m: Service 'dhcpv6_ir_eth0' (pid 16342) exited with status 0
+[32m[16152.275635] [0m[33minit[0m: Untracked pid 16350 exited with status 0
+[32m[16153.567372] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16153.568478] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16163.593243] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16163.594276] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16173.633731] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16173.634855] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16183.643887] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16183.644984] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16193.655708] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16193.656774] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16203.699334] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16203.700513] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16213.742139] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16213.743177] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16223.789130] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16223.790183] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16233.832137] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16233.833190] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16243.837956] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16243.839294] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16253.881875] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16253.882929] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16263.904882] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16263.905986] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16273.948806] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16273.949806] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16283.989839] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16283.991133] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16294.033772] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16294.034805] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16304.073370] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16304.074490] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16314.078821] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16314.079883] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16324.119565] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16324.120738] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16334.164041] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16334.165033] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16344.208007] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16344.209040] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16354.249464] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16354.250454] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16364.292533] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16364.293542] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16374.335639] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16374.336638] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16384.344006] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16384.345371] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16394.382511] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16394.383475] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16404.420961] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16404.421984] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16414.428118] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16414.429126] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16424.471504] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16424.472507] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16434.514778] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16434.515813] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16444.546451] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16444.547652] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16454.553649] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16454.554750] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16464.597517] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16464.598523] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16467.245481] [0m[33minit[0m: computing context for service 'dhcpv6_ir_eth0'
+[32m[16467.246627] [0m[33minit[0m: starting service 'dhcpv6_ir_eth0'...
+[32m[16467.249666] [0m[33minit[0m[31m: property_set("ro.boottime.dhcpv6_ir_eth0", "16467211712837") failed: property already set[0m
+[32m[16467.952926] [0m[33minit[0m: Service 'dhcpv6_ir_eth0' (pid 16485) exited with status 0
+[32m[16467.957383] [0m[33minit[0m: Untracked pid 16493 exited with status 0
+[32m[16474.638718] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16474.639784] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16484.653657] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16484.654645] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16494.697376] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16494.698480] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16504.704706] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16504.705779] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16514.748888] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16514.749917] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16524.772815] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16524.773890] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16534.816634] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16534.817715] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16544.832840] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16544.833875] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16554.868747] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16554.869763] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16564.911420] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16564.912560] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16574.918907] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16574.919921] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16584.958762] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16584.959813] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16591.970718] [0m[33mtype=1400 audit(1797735285.527:90)[0m: avc: denied { ioctl } for pid=16122 comm="dd" path="/dev/pts/0" dev="devpts" ino=3 ioctlcmd=0x6d02 scontext=u:r:shell:s0 tcontext=u:object_r:devpts:s0 tclass=chr_file permissive=1
+[32m[16591.970902] [0m[33mtype=1400 audit(1797736142.538:91)[0m: avc: denied { getattr } for pid=16554 comm="ls" path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=63 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16595.001223] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16595.002377] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16596.824895] [0m[33mtype=1400 audit(1797736142.538:91)[0m: avc: denied { getattr } for pid=16554 comm="ls" path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=63 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16596.825136] [0m[33mtype=1400 audit(1797736147.393:92)[0m: avc: denied { getattr } for pid=1996 comm=73657276696365203234 path="/sys/firmware/fdt" dev="sysfs" ino=12418 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16601.397431] [0m[33mtype=1400 audit(1797736147.393:92)[0m: avc: denied { getattr } for pid=1996 comm=73657276696365203234 path="/sys/firmware/fdt" dev="sysfs" ino=12418 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16601.397615] [0m[33mtype=1400 audit(1797736151.965:93)[0m: avc: denied { read } for pid=1996 comm=73657276696365203234 name="base" dev="sysfs" ino=61 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1
+[32m[16601.398489] [0m[33mtype=1400 audit(1797736151.965:93)[0m: avc: denied { read } for pid=1996 comm=73657276696365203234 name="base" dev="sysfs" ino=61 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1
+[32m[16601.398652] [0m[33mtype=1400 audit(1797736151.966:94)[0m: avc: denied { open } for pid=1996 comm=73657276696365203234 path="/sys/firmware/devicetree/base" dev="sysfs" ino=61 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1
+[32m[16602.483923] [0m[33mtype=1400 audit(1797736151.966:94)[0m: avc: denied { open } for pid=1996 comm=73657276696365203234 path="/sys/firmware/devicetree/base" dev="sysfs" ino=61 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1
+[32m[16602.484160] [0m[33mtype=1400 audit(1797736153.052:95)[0m: avc: denied { read } for pid=1996 comm=73657276696365203234 name="compatible" dev="sysfs" ino=63 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16602.484655] [0m[33mtype=1400 audit(1797736153.052:95)[0m: avc: denied { read } for pid=1996 comm=73657276696365203234 name="compatible" dev="sysfs" ino=63 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16602.484820] [0m[33mtype=1400 audit(1797736153.052:96)[0m: avc: denied { open } for pid=1996 comm=73657276696365203234 path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=63 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16605.046231] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16605.047221] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16615.089652] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16615.090693] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16625.105643] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16625.106786] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16635.149808] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16635.150865] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16645.194628] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16645.195857] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16655.239655] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16655.240208] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16655.263692] [0m[NVE][nve_open_ex]:NV has been initialized!
+[32m[16655.263728] [0m[NVE]Bad parameter,inputed NV length is 0,will be reassigned according to NV inedx table
+[32m[16665.280312] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16665.281485] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16675.324302] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16675.325347] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16685.335903] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16685.337000] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16695.379936] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16695.380975] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16705.387887] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16705.388948] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16715.430868] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16715.431905] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16725.475442] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16725.476567] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16735.518707] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16735.519714] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16745.528433] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16745.529509] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16755.537705] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16755.538763] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16765.580240] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16765.581419] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16775.618564] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16775.619649] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16785.662647] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16785.663717] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16795.703989] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16795.705006] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16805.744900] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16805.745980] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16807.908406] [0m[33minit[0m: computing context for service 'dhcpv6_ir_eth0'
+[32m[16807.909780] [0m[33minit[0m: starting service 'dhcpv6_ir_eth0'...
+[32m[16807.912856] [0m[33minit[0m[31m: property_set("ro.boottime.dhcpv6_ir_eth0", "16807874960419") failed: property already set[0m
+[32m[16809.004705] [0m[33minit[0m: Service 'dhcpv6_ir_eth0' (pid 16763) exited with status 0
+[32m[16809.008043] [0m[33minit[0m: Untracked pid 16771 exited with status 0
+[32m[16815.789937] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16815.790945] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16825.831705] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16825.832739] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16832.415944] [0m[33mtype=1400 audit(1797736153.052:96)[0m: avc: denied { open } for pid=1996 comm=73657276696365203234 path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=63 scontext=u:r:adbd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16832.416185] [0m[33mtype=1400 audit(1797736382.984:97)[0m: avc: denied { getattr } for pid=16782 comm="ls" path="/sys/bus/usb/devices/usb5" dev="sysfs" ino=14838 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=lnk_file permissive=1
+[32m[16832.823811] [0m[33mtype=1400 audit(1797736382.984:97)[0m: avc: denied { getattr } for pid=16782 comm="ls" path="/sys/bus/usb/devices/usb5" dev="sysfs" ino=14838 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=lnk_file permissive=1
+[32m[16832.823992] [0m[33mtype=1400 audit(1797736383.392:98)[0m: avc: denied { read } for pid=16788 comm="cat" name="product" dev="sysfs" ino=16173 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16832.824963] [0m[33mtype=1400 audit(1797736383.392:98)[0m: avc: denied { read } for pid=16788 comm="cat" name="product" dev="sysfs" ino=16173 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16832.825181] [0m[33mtype=1400 audit(1797736383.392:99)[0m: avc: denied { open } for pid=16788 comm="cat" path="/sys/devices/platform/soc/f9880000.ohci/usb2/2-1/product" dev="sysfs" ino=16173 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[16835.875487] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16835.876565] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16845.919646] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16845.920860] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16855.964019] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16855.965048] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16866.002694] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16866.003958] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16876.022429] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16876.023530] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16886.065445] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16886.066476] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16896.108777] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16896.109794] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16906.150483] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16906.151496] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16916.186731] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16916.187752] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16926.230459] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16926.231707] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16936.274357] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16936.275445] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16946.318134] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16946.319164] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16956.343618] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16956.344755] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16966.387321] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16966.388334] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16976.428727] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16976.429767] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16986.444791] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16986.446127] [0m[33mindex [0m: 1  switch_value : 1
+[32m[16996.454723] [0m[33mindex [0m: 0  switch_value : 0
+[32m[16996.455897] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17006.498923] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17006.500577] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17016.544247] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17016.545235] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17026.575567] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17026.576697] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17036.581664] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17036.582686] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17046.606321] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17046.607480] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17056.649641] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17056.650689] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17066.666794] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17066.667831] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17076.671741] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17076.672766] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17086.707838] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17086.708939] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17096.748959] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17096.750132] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17106.793972] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17106.795272] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17116.838109] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17116.839214] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17126.876567] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17126.877665] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17136.914007] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17136.915115] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17146.918769] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17146.919836] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17156.962121] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17156.963122] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17166.970798] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17166.971872] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17167.232463] [0m[33minit[0m: computing context for service 'dhcpv6_ir_eth0'
+[32m[17167.233756] [0m[33minit[0m: starting service 'dhcpv6_ir_eth0'...
+[32m[17167.236426] [0m[33minit[0m[31m: property_set("ro.boottime.dhcpv6_ir_eth0", "17167198849753") failed: property already set[0m
+[32m[17168.421769] [0m[33minit[0m: Service 'dhcpv6_ir_eth0' (pid 16980) exited with status 0
+[32m[17168.425994] [0m[33minit[0m: Untracked pid 16988 exited with status 0
+[32m[17177.014942] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17177.015983] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17187.037944] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17187.038991] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17197.079803] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17197.080820] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17207.121389] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17207.122379] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17217.164562] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17217.165558] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17227.168639] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17227.169758] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17237.209927] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17237.211022] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17247.251959] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17247.253008] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17257.257913] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17257.258934] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17267.278915] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17267.279914] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17277.321716] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17277.322710] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17287.327512] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17287.328718] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17297.335869] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17297.337195] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17307.344663] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17307.345744] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17317.389507] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17317.390555] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17327.433609] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17327.434664] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17337.444655] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17337.445809] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17347.457728] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17347.458876] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17357.502261] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17357.503319] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17367.545311] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17367.546349] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17377.589241] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17377.590232] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17387.634116] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17387.635173] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17397.642428] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17397.643419] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17407.649620] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17407.650801] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17417.683996] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17417.685209] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17427.723545] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17427.724579] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17437.768516] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17437.769523] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17447.778245] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17447.778677] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17457.792492] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17457.793622] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17467.836466] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17467.837571] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17477.847996] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17477.849034] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17487.891033] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17487.892304] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17495.008721] [0m[33mtype=1400 audit(1797736383.392:99)[0m: avc: denied { open } for pid=16788 comm="cat" path="/sys/devices/platform/soc/f9880000.ohci/usb2/2-1/product" dev="sysfs" ino=16173 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[17495.008864] [0m[33mtype=1400 audit(1797737045.577:100)[0m: avc: denied { open } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ro_iwedia_prop:s0" dev="tmpfs" ino=6642 scontext=u:r:shell:s0 tcontext=u:object_r:ro_iwedia_prop:s0 tclass=file permissive=1
+[32m[17495.009812] [0m[33mtype=1400 audit(1797737045.577:100)[0m: avc: denied { open } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ro_iwedia_prop:s0" dev="tmpfs" ino=6642 scontext=u:r:shell:s0 tcontext=u:object_r:ro_iwedia_prop:s0 tclass=file permissive=1
+[32m[17495.009950] [0m[33mtype=1400 audit(1797737045.578:101)[0m: avc: denied { getattr } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ro_iwedia_prop:s0" dev="tmpfs" ino=6642 scontext=u:r:shell:s0 tcontext=u:object_r:ro_iwedia_prop:s0 tclass=file permissive=1
+[32m[17495.010312] [0m[33mtype=1400 audit(1797737045.578:101)[0m: avc: denied { getattr } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ro_iwedia_prop:s0" dev="tmpfs" ino=6642 scontext=u:r:shell:s0 tcontext=u:object_r:ro_iwedia_prop:s0 tclass=file permissive=1
+[32m[17495.010445] [0m[33mtype=1400 audit(1797737045.578:102)[0m: avc: denied { open } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ott_drm_prop:s0" dev="tmpfs" ino=6644 scontext=u:r:shell:s0 tcontext=u:object_r:ott_drm_prop:s0 tclass=file permissive=1
+[32m[17495.010739] [0m[33mtype=1400 audit(1797737045.578:102)[0m: avc: denied { open } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ott_drm_prop:s0" dev="tmpfs" ino=6644 scontext=u:r:shell:s0 tcontext=u:object_r:ott_drm_prop:s0 tclass=file permissive=1
+[32m[17495.010868] [0m[33mtype=1400 audit(1797737045.578:103)[0m: avc: denied { getattr } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ott_drm_prop:s0" dev="tmpfs" ino=6644 scontext=u:r:shell:s0 tcontext=u:object_r:ott_drm_prop:s0 tclass=file permissive=1
+[32m[17495.011848] [0m[33mtype=1400 audit(1797737045.578:103)[0m: avc: denied { getattr } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:ott_drm_prop:s0" dev="tmpfs" ino=6644 scontext=u:r:shell:s0 tcontext=u:object_r:ott_drm_prop:s0 tclass=file permissive=1
+[32m[17495.011981] [0m[33mtype=1400 audit(1797737045.580:104)[0m: avc: denied { open } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:firstboot_prop:s0" dev="tmpfs" ino=6654 scontext=u:r:shell:s0 tcontext=u:object_r:firstboot_prop:s0 tclass=file permissive=1
+[32m[17497.898197] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17497.899403] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17507.943287] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17507.944513] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17516.948161] [0m[33mtype=1400 audit(1797737045.585:109)[0m: avc: denied { getattr } for pid=17143 comm="getprop" path="/dev/__properties__/u:object_r:bluetooth_prop:s0" dev="tmpfs" ino=6686 scontext=u:r:shell:s0 tcontext=u:object_r:bluetooth_prop:s0 tclass=file permissive=1
+[32m[17516.948373] [0m[33mtype=1400 audit(1797737067.516:110)[0m: avc: denied { setgid } for pid=17165 comm="le1x" capability=6 scontext=u:r:shell:s0 tcontext=u:r:shell:s0 tclass=capability permissive=1
+[32m[17516.952221] [0m[33mtype=1400 audit(1797737067.516:110)[0m: avc: denied { setgid } for pid=17165 comm="le1x" capability=6 scontext=u:r:shell:s0 tcontext=u:r:shell:s0 tclass=capability permissive=1
+[32m[17516.952476] [0m[33mtype=1400 audit(1797737067.516:111)[0m: avc: denied { setuid } for pid=17165 comm="le1x" capability=7 scontext=u:r:shell:s0 tcontext=u:r:shell:s0 tclass=capability permissive=1
+[32m[17517.351236] [0m[33minit[0m: computing context for service 'dhcpv6_ir_eth0'
+[32m[17517.352222] [0m[33minit[0m: starting service 'dhcpv6_ir_eth0'...
+[32m[17517.355222] [0m[33minit[0m[31m: property_set("ro.boottime.dhcpv6_ir_eth0", "17517317349962") failed: property already set[0m
+[32m[17517.987361] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17517.988382] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17518.718442] [0m[33minit[0m: Service 'dhcpv6_ir_eth0' (pid 17225) exited with status 0
+[32m[17518.724201] [0m[33minit[0m: Untracked pid 17234 exited with status 0
+[32m[17528.030004] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17528.031220] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17536.078743] [0m[33mtype=1400 audit(1797737067.516:111)[0m: avc: denied { setuid } for pid=17165 comm="le1x" capability=7 scontext=u:r:shell:s0 tcontext=u:r:shell:s0 tclass=capability permissive=1
+[32m[17536.078858] [0m[33mtype=1400 audit(1797737086.647:112)[0m: avc: denied { read } for pid=17244 comm="cat" name="fdt" dev="sysfs" ino=12418 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[17536.079590] [0m[33mtype=1400 audit(1797737086.647:112)[0m: avc: denied { read } for pid=17244 comm="cat" name="fdt" dev="sysfs" ino=12418 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[17536.079696] [0m[33mtype=1400 audit(1797737086.647:113)[0m: avc: denied { open } for pid=17244 comm="cat" path="/sys/firmware/fdt" dev="sysfs" ino=12418 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[17538.073920] [0m[33mindex [0m: 0  switch_value : 0
+[32m[17538.074989] [0m[33mindex [0m: 1  switch_value : 1
+[32m[17542.581955] [0m[33mtype=1400 audit(1797737086.647:113)[0m: avc: denied { open } for pid=17244 comm="cat" path="/sys/firmware/fdt" dev="sysfs" ino=12418 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[32m[17542.582200] [0m[33mtype=1400 audit(1797737093.150:114)[0m: avc: denied { read } for pid=17324 comm="cat" name="iomem" dev="proc" ino=4026532047 scontext=u:r:shell:s0 tcontext=u:object_r:proc_iomem:s0 tclass=file permissive=1
+[32m[17542.583722] [0m[33mtype=1400 audit(1797737093.150:114)[0m: avc: denied { read } for pid=17324 comm="cat" name="iomem" dev="proc" ino=4026532047 scontext=u:r:shell:s0 tcontext=u:object_r:proc_iomem:s0 tclass=file permissive=1
+[32m[17542.583896] [0m[33mtype=1400 audit(1797737093.150:115)[0m: avc: denied { open } for pid=17324 comm="cat" path="/proc/iomem" dev="proc" ino=4026532047 scontext=u:r:shell:s0 tcontext=u:object_r:proc_iomem:s0 tclass=file permissive=1
+[32m[17545.823723] [0m[33mtype=1400 audit(1797737093.150:115)[0m: avc: denied { open } for pid=17324 comm="cat" path="/proc/iomem" dev="proc" ino=4026532047 scontext=u:r:shell:s0 tcontext=u:object_r:proc_iomem:s0 tclass=file permissive=1
+[32m[17545.823900] [0m[33mtype=1400 audit(1797737096.392:116)[0m: avc: denied { read } for pid=17375 comm="dmesg" name="kmsg" dev="tmpfs" ino=6599 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[32m[17545.825553] [0m[33mtype=1400 audit(1797737096.392:116)[0m: avc: denied { read } for pid=17375 comm="dmesg" name="kmsg" dev="tmpfs" ino=6599 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[32m[17545.825725] [0m[33mtype=1400 audit(1797737096.392:117)[0m: avc: denied { open } for pid=17375 comm="dmesg" path="/dev/kmsg" dev="tmpfs" ino=6599 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[32m[17545.826335] [0m[33mtype=1400 audit(1797737096.392:117)[0m: avc: denied { open } for pid=17375 comm="dmesg" path="/dev/kmsg" dev="tmpfs" ino=6599 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[32m[17545.826561] [0m[33mtype=1400 audit(1797737096.392:118)[0m: avc: denied { syslog_read } for pid=17375 comm="dmesg" scontext=u:r:shell:s0 tcontext=u:r:kernel:s0 tclass=system permissive=1

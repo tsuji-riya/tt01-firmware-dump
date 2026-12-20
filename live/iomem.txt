@@ -1,0 +1,57 @@
+00000000-ba8fffff : System RAM
+  00008000-015fffff : Kernel code
+  01700000-01c5f14f : Kernel data
+  03f00000-03f0000b : srecorder
+f0000000-f0000fff : /soc/pcie@f9860000
+f3000000-f3ffffff : MEM
+  f3000000-f30fffff : PCI Bus 0000:01
+    f3000000-f3003fff : 0000:01:00.0
+      f3000000-f3003fff : rtl8812ae
+  f3100000-f310ffff : 0000:00:00.0
+f8001000-f8001fff : hi_ir.0
+f8004000-f8004fff : /soc/amba/gpio5
+  f8004000-f8004fff : /soc/amba/gpio5
+f8a2012c-f8a2012f : /soc/hi3798cv200.hiusbotg
+f8a21000-f8a2103f : /soc/himciv200.MMC@0xf9830000
+f8a2c000-f8a2cfff : /soc/amba/watchdog@0xf8a2c000
+  f8a2c000-f8a2cfff : /soc/amba/watchdog@0xf8a2c000
+f8b00000-f8b00fff : /soc/amba/uart@0xf8b00000
+  f8b00000-f8b00fff : /soc/amba/uart@0xf8b00000
+f8b02000-f8b02fff : /soc/amba/uart@0xf8b02000
+  f8b02000-f8b02fff : /soc/amba/uart@0xf8b02000
+f8b1a000-f8b1afff : /soc/amba/spi@0xF8B1A000
+  f8b1a000-f8b1afff : ssp-pl022
+f8b20000-f8b20fff : /soc/amba/gpio0
+  f8b20000-f8b20fff : /soc/amba/gpio0
+f8b21000-f8b21fff : /soc/amba/gpio1
+  f8b21000-f8b21fff : /soc/amba/gpio1
+f8b22000-f8b22fff : /soc/amba/gpio2
+  f8b22000-f8b22fff : /soc/amba/gpio2
+f8b23000-f8b23fff : /soc/amba/gpio3
+  f8b23000-f8b23fff : /soc/amba/gpio3
+f8b24000-f8b24fff : /soc/amba/gpio4
+  f8b24000-f8b24fff : /soc/amba/gpio4
+f8b26000-f8b26fff : /soc/amba/gpio6
+  f8b26000-f8b26fff : /soc/amba/gpio6
+f8b27000-f8b27fff : /soc/amba/gpio7
+  f8b27000-f8b27fff : /soc/amba/gpio7
+f8b28000-f8b28fff : /soc/amba/gpio8
+  f8b28000-f8b28fff : /soc/amba/gpio8
+f8b29000-f8b29fff : /soc/amba/gpio9
+  f8b29000-f8b29fff : /soc/amba/gpio9
+f8b2a000-f8b2afff : /soc/amba/gpio10
+  f8b2a000-f8b2afff : /soc/amba/gpio10
+f8b2b000-f8b2bfff : /soc/amba/gpio11
+  f8b2b000-f8b2bfff : /soc/amba/gpio11
+f8b2c000-f8b2cfff : /soc/amba/gpio12
+  f8b2c000-f8b2cfff : /soc/amba/gpio12
+f9200000-f9203fff : f9200000.gpu
+f9830000-f9830fff : /soc/himciv200.MMC@0xf9830000
+f9841000-f9841fff : /soc/ethernet@f9841000
+f9843010-f9843013 : /soc/ethernet@f9841000
+f9860000-f98601ff : /soc/pcie@f9860000
+f9880000-f988ffff : /soc/ohci@0xf9880000
+f9890000-f989ffff : /soc/ehci@0xf9890000
+f98a0000-f98affff : /soc/xhci@0xf98a0000
+f98b0000-f98bffff : /soc/xhci@0xf98b0000
+f98c0000-f98fffff : /soc/hiudc@0xf98c0000

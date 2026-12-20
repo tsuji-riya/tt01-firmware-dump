@@ -1,0 +1,1 @@
+Linux version 4.9.44_hi3798cv2x (jenkins@SZX1000503960) (gcc version 4.9.2 20140904 (prerelease) (gcc-4.9.2 + glibc-2.22 (Build by czyong) Tue Oct 27 16:32:03 CST 2015) ) #2 SMP PREEMPT Sat Mar 30 06:13:56 HKT 2019
