@@ -595,3 +595,14 @@
 - eMMC: mmcblk0 total = 15,388,672 KB (~14.67 GB). Big: p22=12.14GB (userdata), p16=1.5GB (system?),
   p19=512MB, p21=256MB. Also mmcblk0boot0/boot1/rpmb (4MB each), mtdblock0/romblock0 (6MB, SPI/boot).
 - Artifacts: dump/kernel/{kfull.bin(24MB raw),kfull.elf(symbols),lowmem16.bin,vectors.bin}.
+
+## Block-device backup 2026-12-20
+- SELinux set permissive (selinux_enforcing=0 @0xa196fae0) -> dd of block devices works as root.
+- Dumped all partitions except p22 on-device to /data/local/tmp/kdump (root dd), chmod 0644, adb pull to
+  host dump/device_partitions/ (2.6GB, 24 imgs). rpmb FAILED (RPMB needs special ioctl, not dd).
+- p22 (/data, 13GB) streamed directly host-side via `adb exec-out le1x __permissive sh -c dd ... 2>/dev/null`
+  (device-side stderr suppressed; first attempt was corrupted because adb exec-out merges stdout+stderr and
+  le1x log lines leaked into the image -> fixed with 2>/dev/null on the device command). NOT committed to git.
+- Partition map in device_partitions/PARTITIONS.md. No GPT (HiSilicon proprietary table). p3/p11 = Android
+  boot images (ADVCA-signed, ANDROID!@0x2000); p16=/system p19=/vendor p21=/cache p22=/data; mtdblock0==
+  romblock0 (SPI NOR boot flash). Images are .gitignored (too large / userdata privacy).
