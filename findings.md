@@ -579,3 +579,19 @@
 - NEXT: with arbitrary kernel R/W, set selinux_enforcing=0 (locate it without symbols: scan kernel .data,
   or patch via a known SELinux struct), then from the rooted+permissive process do partition work toward
   replacing Android with Linux. Keep le1 as the one-shot root primitive.
+
+## SELinux disable primitive located 2026-12-20
+- Dumped kernel from memory (le1x __kread) covering _text(0xA0008000)..0xA1800000; reconstructed symbols
+  with vmlinux-to-elf (in docker python:3.11). kallsyms BASE_RELATIVE, relative_base=0xA0008000, 56067 syms.
+- selinux_enforcing is a DATA symbol (KALLSYMS_ALL=n so not in kallsyms). Found via disassembly of
+  sel_read_enforce (0xa0479b40): it does scnprintf(buf,12,"%d",selinux_enforcing); the literal loaded into
+  lr (ldr lr,[pc,#0x58] @0xa0479b60 -> lit@0xa0479bc0) is &selinux_enforcing. Cross-checked: the "%d" fmt
+  literal (0xa12fb2a0) reads as "%d\0"; __stack_chk_guard literal separated (0xa1715548).
+- **selinux_enforcing = 0xa196fae0**. Live read via kernel R/W: *(0xa196fae0)=0x00000001 (enforcing). Writing
+  0 there = system-wide permissive (reversible; reboot restores). Needed because SELinux blocks block-device
+  reads even as uid=0 (confirmed: dd on every /dev/block/* -> EACCES while enforcing).
+- Key kernel symbols (base 0xA0008000, no KASLR, stable across reboots): sel_read_enforce=0xa0479b40,
+  sel_write_enforce=0xa047b2e0, selinux_status_update_setenforce=0xa048ca9c, avc_denied=0xa046f3e0.
+- eMMC: mmcblk0 total = 15,388,672 KB (~14.67 GB). Big: p22=12.14GB (userdata), p16=1.5GB (system?),
+  p19=512MB, p21=256MB. Also mmcblk0boot0/boot1/rpmb (4MB each), mtdblock0/romblock0 (6MB, SPI/boot).
+- Artifacts: dump/kernel/{kfull.bin(24MB raw),kfull.elf(symbols),lowmem16.bin,vectors.bin}.
