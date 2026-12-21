@@ -1,0 +1,133 @@
+ÿýÿýÿûÿû
+~ # busybox uname -a; cat /proc/cpuinfo; cat /proc/meminfo | busybox head -3; dm
+esg; echo __END__
+Linux 192.168.1.191 7.3.0 #8 SMP Mon Dec 21 16:59:13 UTC 2026 armv7l GNU/Linux
+processor       : 0
+model name      : ARMv7 Processor rev 4 (v7l)
+BogoMIPS        : 48.00
+Features        : half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm aes pmull sha1 sha2 crc32 
+CPU implementer : 0x41
+CPU architecture: 7
+CPU variant     : 0x0
+CPU part        : 0xd03
+CPU revision    : 4
+
+Hardware        : Hisilicon Hi3798CV200 (Flattened Device Tree)
+Revision        : 0000
+Serial          : 0000000000000000
+MemTotal:        2322616 kB
+MemFree:         2308712 kB
+MemAvailable:    2280736 kB
+Booting Linux on physical CPU 0x0
+Linux version 7.3.0 (root@58dd9bbc17b6) (arm-linux-gnueabihf-gcc (Debian 12.2.0-14) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #8 SMP Mon Dec 21 16:59:13 UTC 2026
+CPU: ARMv7 Processor [410fd034] revision 4 (ARMv7), cr=10c5383d
+CPU: div instructions available: patching division code
+CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+OF: fdt: Machine model: HUAWEI MediaQ M380-60 (Docomo TT01)
+OF: fdt: Ignoring memory range 0x0 - 0x28000000
+earlycon: pl11 MMIO:0xf8b00000 (options '115200n8')
+printk: legacy bootconsole [pl11] enabled
+Memory policy: Data cache writealloc
+OF: reserved mem: 0x7c000000..0x7effffff (49152 KiB) nomap non-reusable mmz@7c000000
+Zone ranges:
+  Normal   [mem 0x0000000028000000-0x0000000097ffffff]
+  HighMem  [mem 0x0000000098000000-0x00000000ba8fffff]
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000028000000-0x000000007bffffff]
+  node   0: [mem 0x000000007c000000-0x000000007effffff]
+  node   0: [mem 0x000000007f000000-0x00000000ba8fffff]
+Initmem setup node 0 [mem 0x0000000028000000-0x00000000ba8fffff]
+On node 0, zone HighMem: 768 pages in unavailable ranges
+percpu: Embedded 10 pages/cpu s19532 r0 d21428 u40960
+pcpu-alloc: s19532 r0 d21428 u40960 alloc=10*4096
+pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+Kernel command line: console=ttyAMA0,115200 earlycon ip=dhcp
+printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+Dentry cache hash table entries: 262144 (order: 8, 1048576 bytes, linear)
+Inode-cache hash table entries: 131072 (order: 7, 524288 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 600320
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+rcu: Hierarchical RCU implementation.
+rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+arch_timer: cp15 timer running at 24.00MHz (virt).
+clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+Switching to timer-based delay loop, resolution 41ns
+Console: colour dummy device 80x30
+Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+CPU: Testing write buffer coherency: ok
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+Mountpoint-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+Setting up static identity map for 0x28100000 - 0x28100060
+rcu: Hierarchical SRCU implementation.
+rcu:    Max phase no-delay instances is 1000.
+Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+SMP: Total of 1 processors activated (48.00 BogoMIPS).
+CPU: All CPU(s) started in SVC mode.
+Memory: 2318128K/2401280K available (6144K kernel code, 527K rwdata, 1032K rodata, 2048K init, 209K bss, 80712K reserved, 0K cma-reserved, 566272K highmem)
+devtmpfs: initialized
+VFP support v0.3: implementor 41 architecture 3 part 40 variant 3 rev 4
+posixtimers hash table entries: 2048 (order: 2, 16384 bytes, linear)
+futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 256 KiB pool for atomic coherent allocations
+Serial: AMBA PL011 UART driver
+f8b00000.serial: ttyAMA0 MMIO:0xf8b00000 (irq = 29, base_baud = 0) is a PL011 rev2
+printk: console [ttyAMA0] enabled
+printk: legacy bootconsole [pl11] disabled
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+clocksource: Switched to clocksource arch_sys_counter
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 1024 (order: 1, 8192 bytes, linear)
+Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+TCP established hash table entries: 16384 (order: 4, 65536 bytes, linear)
+TCP bind hash table entries: 16384 (order: 6, 262144 bytes, linear)
+TCP: Hash tables configured (established 16384 bind 16384)
+UDP hash table entries: 1024 (order: 4, 57344 bytes, linear)
+workingset: timestamp_bits=30 (anon: 25) max_order=20 bucket_order=0 (anon: 0)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+io scheduler bfq registered
+pinctrl-single f8a21000.pinconf: please update dts to use #pinctrl-cells = <1>
+pinctrl-single f8a21000.pinconf: 96 pins, size 384
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+NET: Registered PF_INET6 protocol family
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+Registering SWP/SWPB emulation handler
+hisi-gmac f9841000.ethernet eth0: Link is Up - 1Gbps/Full - flow control off
+Sending DHCP requests ., OK
+IP-Config: Got DHCP answer from 192.168.1.1, my address is 192.168.1.191
+IP-Config: Complete:
+     device=eth0, hwaddr=10:44:00:dd:b8:60, ipaddr=192.168.1.191, mask=255.255.255.0, gw=192.168.1.1
+     host=192.168.1.191, domain=lan, nis-domain=(none)
+     bootserver=192.168.1.1, rootserver=192.168.1.1, rootpath=
+     nameserver0=192.168.1.1, nameserver1=1.1.1.1, nameserver2=1.0.0.1
+clk: Disabling unused clocks
+Freeing unused kernel image (initmem) memory: 2048K
+Run /init as init process
+  with arguments:
+    /init
+  with environment:
+    HOME=/
+    TERM=linux
+__END__
+~ # 

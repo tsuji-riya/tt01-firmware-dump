@@ -1,0 +1,58 @@
+#!/bin/sh
+export PATH=/bin:/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || mdev -s
+mkdir -p /dev/pts && mount -t devpts devpts /dev/pts
+
+# DEBUG LED (no serial console): userspace reached -> purple, network up -> red.
+# Kernel's last marker (kernel_init) left the Android colour in the register.
+LED=0xf8b2c3fc
+LED0=$(devmem $LED)
+devmem $LED 32 $((LED0 ^ 0x04))
+
+echo "=== TT01 soft-kexec initramfs ==="
+ifconfig lo up
+ifconfig eth0 up 2>/dev/null
+# Kernel ip=dhcp normally configured eth0 already; retry with udhcpc if not.
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  ip -4 addr show eth0 | grep -q inet && break
+  udhcpc -i eth0 -n -q -s /bin/udhcpc.script 2>/dev/null
+  sleep 3
+done
+ip -4 addr show eth0 | grep -q inet && devmem $LED 32 $((LED0 ^ 0x0c))
+telnetd -l /bin/sh
+
+mkdir -p /mnt/usb
+FOUND=""
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  for d in sda1 sda sdb1 sdb sdc1 sdc; do
+    if [ -b /dev/$d ]; then
+      if mount -t ext4 /dev/$d /mnt/usb 2>/dev/null; then
+        if [ -x /mnt/usb/sbin/init ]; then
+          FOUND=/dev/$d
+          break 2
+        fi
+        umount /mnt/usb
+      fi
+    fi
+  done
+  sleep 2
+done
+if [ -n "$FOUND" ]; then
+  echo "rootfs found on $FOUND, switch_root"
+  # DEBUG: keep a telnet shell + openrc log in the real rootfs too.
+  mkdir -p /mnt/usb/usr/local/bin
+  cp /bin/busybox /mnt/usb/usr/local/bin/bbx
+  if ! busybox grep -q bbx /mnt/usb/etc/inittab; then
+    { echo '::sysinit:/usr/local/bin/bbx telnetd -l /bin/sh'; cat /mnt/usb/etc/inittab; } > /inittab.new
+    cat /inittab.new > /mnt/usb/etc/inittab
+    echo 'rc_logger="YES"' >> /mnt/usb/etc/rc.conf
+  fi
+  sync
+  # /dev/pts moves along with /dev; Alpine's devfs does not remount it here.
+  mount --move /dev /mnt/usb/dev 2>/dev/null
+  exec switch_root /mnt/usb /sbin/init
+fi
+echo "No USB ext4 rootfs with /sbin/init found; staying in initramfs (telnet)."
+exec sh

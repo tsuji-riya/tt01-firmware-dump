@@ -1,0 +1,8 @@
+#!/bin/sh
+# Minimal udhcpc hook: apply the lease to the interface.
+case "$1" in
+  bound|renew)
+    ifconfig "$interface" "$ip" netmask "${subnet:-255.255.255.0}"
+    [ -n "$router" ] && { ip route del default 2>/dev/null; ip route add default via ${router%% *}; }
+    ;;
+esac
