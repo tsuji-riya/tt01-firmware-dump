@@ -30,11 +30,23 @@ Android を Linux に置換し、**arm64 (AArch64) の mainline Linux で GUI �
    ジャンプ直後のリセットは、`device_shutdown()` で PCIe のクロックが止まった後に設定領域を読んだのが原因。PCI デバイスのドライバを先に外し、DMA も先に止めるよう修正済み。
    それでもジャンプ前に Android 側で止まることがまれにある (原因不明)。その場合は約 60 秒でウォッチドッグが再起動する。
 7. [done] **HDMI コンソール** (1920x1080。2026-12-22 に画面表示を目視で確認) — ジャンプ直前に VDP の GFX レイヤ 0 を物理アドレスへ向け直して書き戻し (WBC) を止め、simple-framebuffer で使う (詳細は hdmi.md)。
-8. [次] **GPU** — panfrost 用の Mali-T720 DT ノード (クロック, 電源/レギュレータ, リセット) を用意して Mesa で動作確認。
-9. [次] **DRM ドライバ** — Hi3798CV200 VO/VDP + HDMI TX の mainline DRM/KMS ドライバを作る
-   (純正は 4.9 カーネル組み込みでソース非公開。HiSTB SDK 等の参考資料と純正レジスタ設定の観察から)。
-10. [次] **GUI** — aarch64 ディストリビューション + KDE Plasma (Wayland, panfrost + DRM)。
-11. [最終] 自力起動 — 毎回の Android → le1x → kexec をやめる (u-boot/ブートチェーン変更。書き込み前に要再確認)。
+8. [done] **arm64 rootfs** — Debian 13 (trixie) arm64 を USB (`/dev/sda`、ext4 をディスク全体に直接) から起動。
+   2026-12-22 に実機で確認: ジャンプから SSH まで約 10 秒、systemd は `running` で失敗ユニット 0、NTP と `apt` も動作。
+   ログインは SSH 鍵のみ (root のパスワードは未設定)。旧 armhf 版 Alpine は同じ USB の `/alpine-armv7` に保存。
+   - 純正 Android は起動のたびに USB を書き込みマウントし、`/` を uid 1023・770 に変える。ジャンプ前に `sm unmount` し、init でも権限を戻す。
+   - `/.dockerenv` があると systemd がコンテナと誤判定し、時刻同期などを止める。
+   - `reboot` は SP805 に 0 を書くと約 179 秒待つ (カウンタ一周)。最小値の 1 に変えて解消 (Android に戻るまで約 36 秒)。
+   - USB への書き込みは 12.8 MB/s、読み出しは 167 MB/s。
+9. [完了] **GPU** — 2026-12-23 に実機で Mesa 25.0.7 (Debian 13) + panfrost の描画に成功。GLES 2.0、HDMI への `kmscube` 表示も目視で確認。
+   - 自作テスト (1024x1024 の全画素を計算値と比較) は 4001 フレーム、4 プロセス並列とも一致。glmark2 は画面外の 15 シーンが完走 (build 約 113、phong 約 73、refract 約 11、terrain 約 3 fps、200 MHz)。
+   - 修正 1 (RAM 破壊): Android の LAN ドライバ (higmac) には shutdown 処理がなく、ジャンプ後も旧リング (0xba608000) へ DMA を続けてページテーブルなどを壊していた。kexec モジュールがジャンプ直前に MAC を止めてリセットに固定する。修正後、最大 2.3 GB の監視で書き換わりなし。
+   - 修正 2 (GPU タイムアウト): panfrost は MMU 割り込みを runtime resume でしか許可しないため、`CONFIG_PM` なし、または最初の省電力移行前だと、タイラーヒープの拡張で止まる。`CONFIG_PM=y` と、`panfrost_mmu_init()` での割り込み許可を追加。ドライバ再読み込み直後の初回テストは修正前 6/6 失敗、修正後 6/6 成功。
+10. [基本部分は完了] **DRM ドライバ** — `drivers/gpu/drm/hisilicon/hi3798cv200_vdp.c` (atomic KMS)。2026-12-23 に実機で動作。
+   - simpledrm から自動で引き継ぐ。1080p59.94、XRGB8888/ARGB8888、垂直同期つきページフリップ、fbcon、panfrost との連携。
+   - 719 回のフリップが 16.679-16.687 ms 間隔、取りこぼし 0 (GPU・USB 負荷中も同じ)。`glmark2-es2-drm` の `-22` も解消。
+   - 未実装: Android が設定した 1080p を引き継ぐだけなので、解像度変更、EDID、抜き差し検知、HDMI 信号の停止 (画面オフは黒表示)、カーソル用プレーンはない。
+11. [次] **GUI** — aarch64 ディストリビューション + KDE Plasma (Wayland, panfrost + DRM)。
+12. [最終] 自力起動 — 毎回の Android → le1x → kexec をやめる (u-boot/ブートチェーン変更。書き込み前に要再確認)。
 
 ## ドライバ対応状況 (arm64, linux-tt01 の `hi3798cv200-tt01.dts` / `tt01.config`)
 組み込み (実績あり、または標準ドライバ): UART, 有線 LAN, USB, USB ストレージ, USB キーボード/マウス, simpledrm。
@@ -48,7 +60,7 @@ Android を Linux に置換し、**arm64 (AArch64) の mainline Linux で GUI �
 | 赤外線 | ir-hix5hd2 | キーマップ無し |
 | PCIe, Wi-Fi | pcie-histb, rtl8821ae (RTL8812AE) | 実機で `wlan0` が出て、2.4/5 GHz のWPA2 接続・DHCP・往復 64 MB の転送 (MD5 一致) に成功。2.4 GHz で下り約 19 / 上り約 38 Mbit/s。5 GHz は VHT (11ac) で接続すると、AP からの自分宛てデータが一切届かず切断される (他局宛ての VHT80 フレームは復号できる。IQ 較正・BB/RF/AGC 表・広告能力の変更では直らず、原因は未特定)。そのためドライバで VHT を無効にし、11n 40 MHz で使う。これで DHCP、70 秒超の維持、往復 64 MB (MD5 一致、下り約 3 秒、上り約 150 Mbit/s) を確認。チップの省電力 (LPS) は応答が平均 100〜170 ms 遅れるため、`fwlps=0` で無効にして読み込む (平均約 3 ms)。この構成の Image をコールドブートし、5 GHz の自動接続と往復 64 MB (下り約 128 / 上り約 155 Mbit/s) を再確認。リンクが L0s に入ると戻らず設定領域が 0xffffffff になるため、DTS で ASPM を無効化 (`aspm-no-l0s; aspm-no-l1;`) |
 | Bluetooth | btusb + btrtl | 実機でファームウェアの読み込みまで成功 (hci0)。通信は未確認 |
-| GPU | panfrost (Mali-T720) | 実機で Mali-T720 を認識 (renderD128)。描画は未確認。200 MHz 固定 |
+| GPU | panfrost (Mali-T720) | 実機で描画に成功 (GLES 2.0)。200 MHz 固定 |
 | USB 音声 | snd-usb-audio | |
 | HDMI 音声 | snd-hi3798cv200-hdmi (自作) | 48 kHz・16 bit・2ch のみ。実機で `tone` が最後まで再生、CTS 実測 148352 (59.94 Hz の期待値)。音は未確認 (手元のディスプレイが音声非対応)。詳細は [hdmi.md](hdmi.md) |
 | 内蔵 eMMC | dw_mmc-hi3798cv200 | **読み取り専用**。DTS の `read-only` で、内容を変えるコマンドを MMC コア (自作の変更) がすべて拒否する。50 MHz・8 bit SDR。実機で認識し、p1/p3/p11/boot0 がダンプと一致 (約 43 MB/s) |
@@ -71,5 +83,5 @@ SPI flash は無い (Android の `mtd0` は eMMC p7 の block2mtd、SPI デバ�
   基板に PERST# の GPIO が無く、電源の入れ直しで復帰した。その後 4 コアで `wlan0` が出て、5 GHz 接続で往復 64 MB (下り約 133 / 上り約 152 Mbit/s、全コア負荷中も下り約 146 Mbit/s、MD5 一致)、ping 90/90 (平均 4.2 ms) を確認。
 
 ## 現在地
-段階7 まで完了 (arm64 Linux が 4 コアで動作、HDMI コンソール表示、Wi-Fi 通信)。次は arm64 の rootfs 起動, GPU。
+段階8 まで完了 (arm64 の Debian 13 が 4 コアで動作、HDMI コンソール表示、Wi-Fi 通信)。GPU (段階9) も動作。DRM ドライバ (段階10) も 1080p 固定で動作。次は GUI。
 デバッグの障害: シリアルコンソール無し、ウォッチドッグリセットで RAM/レジスタが全消去されるためログを持ち越せない (LED マーカーのみ)。
