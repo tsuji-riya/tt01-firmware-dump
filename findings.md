@@ -1,6 +1,6 @@
 # TT01 (Hi3798CV200 / bigfish, kernel 4.9.44) — CVE-2019-2215 root 調査記録
 
-対象: HUAWEI MediaQ M380-60 / ドコモ TT01、Android 8.0.0、armv7l、SELinux Enforcing、
+対象: ドコモ TT01、Android 8.0.0、armv7l、SELinux Enforcing、
 パッチ 2019-02-05、ビルド 1.1.93.107。adb 接続先 192.168.1.191:5555、shell=uid 2000。
 
 ## 到達点サマリ
@@ -409,7 +409,7 @@
 - run3（bounded 1 回, iov[0] 満杯・他 8B, 1 ページ読み制限）: クラッシュせず、ただし race lost（当該回は未破壊）。
 - run4（bounded ×40 ループ）: 早期にクラッシュ→リブート（復帰やや遅い）。リーク出力前に落ちた。
 - 根本原因: EPOLL_CTL_DEL→remove_wait_queue が **最初に spin_lock(&whead->lock)** を実行。whead=reclaim スロット。iovec データが wait.lock に乗り、任意ユーザ空間ポインタ=不正 spinlock 値→暴走/クラッシュ。安全に leak するには reclaim オブジェクトの **wait.lock 位置に 0 を置く craft** が必須で、そのためには **wait の正確なオフセット**が要る。盲目探索は誤オフセットのたびにクラッシュ。
-- 結論: 盲目的オフセット探索は端末リブートを繰り返すため不可。**カーネル像(mmcblk0p11)を入手して wait/task_struct/addr_limit/シンボルを確定**してから再開すべき。像入手経路: 公開ファーム(HUAWEI MediaQ M380-60 / Docomo TT01 / Hi3798CV200)のオフライン抽出。
+- 結論: 盲目的オフセット探索は端末リブートを繰り返すため不可。**カーネル像(mmcblk0p11)を入手して wait/task_struct/addr_limit/シンボルを確定**してから再開すべき。像入手経路: 公開ファーム(Docomo TT01 / Hi3798CV200)のオフライン抽出。
 - 確定事実（有用）: binder_thread=kmalloc-128、UAF+reclaim 機構は本機で機能、shell から到達可能。
 
 - run4 後の端末復帰: ~48s で自己リブート完了・boot_completed=1（電源操作なし）。計3回のリブートはすべて自己回復。
@@ -593,7 +593,7 @@
 - Key kernel symbols (base 0xA0008000, no KASLR, stable across reboots): sel_read_enforce=0xa0479b40,
   sel_write_enforce=0xa047b2e0, selinux_status_update_setenforce=0xa048ca9c, avc_denied=0xa046f3e0.
 - eMMC: mmcblk0 total = 15,388,672 KB (~14.67 GB). Big: p22=12.14GB (userdata), p16=1.5GB (system?),
-  p19=512MB, p21=256MB. Also mmcblk0boot0/boot1/rpmb (4MB each), mtdblock0/romblock0 (6MB, SPI/boot).
+  p19=512MB, p21=256MB. Also mmcblk0boot0/boot1/rpmb (4MB each), mtdblock0/romblock0 (6MB, block2mtd of eMMC p7, not SPI flash).
 - Artifacts: dump/kernel/{kfull.bin(24MB raw),kfull.elf(symbols),lowmem16.bin,vectors.bin}.
 
 ## Block-device backup 2026-12-20
@@ -605,4 +605,4 @@
   le1x log lines leaked into the image -> fixed with 2>/dev/null on the device command). NOT committed to git.
 - Partition map in device_partitions/PARTITIONS.md. No GPT (HiSilicon proprietary table). p3/p11 = Android
   boot images (ADVCA-signed, ANDROID!@0x2000); p16=/system p19=/vendor p21=/cache p22=/data; mtdblock0==
-  romblock0 (SPI NOR boot flash). Images are .gitignored (too large / userdata privacy).
+  romblock0==p7 (block2mtd on eMMC, not a separate SPI NOR). Images are .gitignored (too large / userdata privacy).

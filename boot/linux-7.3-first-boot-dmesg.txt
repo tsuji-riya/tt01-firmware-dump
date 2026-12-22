@@ -23,7 +23,7 @@ Linux version 7.3.0 (root@58dd9bbc17b6) (arm-linux-gnueabihf-gcc (Debian 12.2.0-
 CPU: ARMv7 Processor [410fd034] revision 4 (ARMv7), cr=10c5383d
 CPU: div instructions available: patching division code
 CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
-OF: fdt: Machine model: HUAWEI MediaQ M380-60 (Docomo TT01)
+OF: fdt: Machine model: NTT Docomo TT01
 OF: fdt: Ignoring memory range 0x0 - 0x28000000
 earlycon: pl11 MMIO:0xf8b00000 (options '115200n8')
 printk: legacy bootconsole [pl11] enabled

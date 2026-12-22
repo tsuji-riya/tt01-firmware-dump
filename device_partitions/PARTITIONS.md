@@ -31,8 +31,8 @@ inferred from on-disk magic bytes and embedded strings.
 | mmcblk0boot0 | 4 MB  | no  | eMMC boot HW partition 0 (bootrom first stage) |
 | mmcblk0boot1 | 4 MB  | no  | eMMC boot HW partition 1 |
 | mmcblk0rpmb  | 4 MB  | —   | RPMB (replay-protected) — not dumpable via block read (dd EACCES) |
-| mtdblock0  | 6 MB    | no  | SPI NOR boot flash ("BOOTINF", 2014) — IDENTICAL to romblock0 |
-| romblock0  | 6 MB    | no  | SPI NOR (read-only alias of mtdblock0) |
+| mtdblock0  | 6 MB    | no  | block2mtd view of eMMC p7 ("BOOTINF", 2014), not SPI NOR — IDENTICAL to romblock0 and mmcblk0p7 |
+| romblock0  | 6 MB    | no  | read-only alias of mtdblock0 |
 
 Notes:
 - p3 and p11 are both Android boot images; one is `boot`, the other `recovery`

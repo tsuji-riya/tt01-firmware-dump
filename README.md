@@ -1,6 +1,6 @@
-# TT01 (HUAWEI MediaQ M380-60 / Hi3798CV200) firmware dump & root research
+# TT01 (NTT Docomo / Hi3798CV200) firmware dump & root research
 
-ドコモ TT01 / HUAWEI MediaQ M380-60、HiSilicon Hi3798CV200 "bigfish"、Android 8.0.0、
+ドコモ TT01、HiSilicon Hi3798CV200 "bigfish"、Android 8.0.0、
 kernel 4.9.44_hi3798cv2x、armv7l、ビルド 1.1.93.107 の調査アーカイブ（私的研究、private）。
 
 ## 内容

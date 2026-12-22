@@ -1,5 +1,5 @@
 /*
- * Soft-kexec for the HUAWEI MediaQ M380-60 / Docomo TT01 (Hi3798CV200).
+ * Soft-kexec for the NTT Docomo TT01 (Hi3798CV200).
  *
  * Loaded (insmod) from an already-rooted+permissive Android kernel
  * (CVE-2019-2215, see exploit/le1x.c). Does NOT use the kernel's KEXEC
