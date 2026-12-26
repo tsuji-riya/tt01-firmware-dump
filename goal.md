@@ -14,8 +14,8 @@ Android を Linux に置換し、**arm64 (AArch64) の mainline Linux で GUI �
 - **GPU**: Mali-T720 (Midgard, `arm,malit720` @0xf9200000, IRQ JOB/MMU/GPU = SPI 142/141/143, clk CRG 0x124)
   を mainline **panfrost** + Mesa で動かし、DRM ドライバと組み合わせて GPU 合成のデスクトップにする。
 - 有線 LAN, USB (EHCI/OHCI/xHCI), USB ストレージから rootfs 起動。
-- 目標 (難度高): 映像デコード (vfmw/VDEC)。mainline に相当ドライバが無く公開ソースも無いため、
-  当面はソフトウェアデコード。
+- 映像デコード (vfmw/VDEC): H.264 は linux-tt01 の `hi3798cv200_vdh` (V4L2 stateless) と
+  `tools/tt01_vaapi.c` (VA-API) で動作。詳細は [vdec.md](vdec.md)。VP9/HEVC は未対応。
 
 ## 段階
 1. [done] ファームのファイルシステム dump (dump/files, filelist.txt)。
@@ -50,9 +50,35 @@ Android を Linux に置換し、**arm64 (AArch64) の mainline Linux で GUI �
    - 1080p60、1080p50、1680x1050、1280x720、1024x768、720x480、640x480 は目視でも確認。
      1920x1080 以外で出ていた黒い横線は、合成部 GP0 の寸法も変えるようにして解消。
    - HDMI ケーブルの抜き差し後も画面が戻ることを目視で確認。
+   - 2026-12-26: 340 MHz まで拡張。1080p の 100/120/144 Hz を追加し、120 Hz (297 MHz) と 144 Hz (338.15 MHz) は目視でも確認。
+     各 10 秒のフリップで 119.999 / 143.996 Hz、取りこぼし 0。
    - 未確認: 解像度変更後の HDMI 音声。未実装: 4K、カーソル用プレーン、HPD 割り込み (10 秒以内の差し替えは検知できない)。
-11. [次] **GUI** — aarch64 ディストリビューション + KDE Plasma (Wayland, panfrost + DRM)。
-12. [最終] 自力起動 — 毎回の Android → le1x → kexec をやめる (u-boot/ブートチェーン変更。書き込み前に要再確認)。
+11. [完了] **GUI** — Debian 13 + KDE Plasma (Wayland, KWin は panfrost の OpenGL で合成)。2026-12-26 に実機で動作。
+   - 500 GB の USB-SATA ディスク (`174c:1153` AS2115) から起動。日本語表示、fcitx5 + Mozc、Firefox を導入。
+   - **GPU の `INSTR_INVALID_PC`**: フラグメントシェーダからは同じ 16 MB 区画のブレンドシェーダしか呼べない。panfrost が離れた場所に
+     置くと描画が失敗する (別区画に置く試験で 20/20 失敗、同じ区画で 0)。実行可能バッファを 1 区画にまとめて解消。
+   - **AS2115 は SuperSpeed だと読み出しがすべて失敗** (原因は未調査)。initramfs が USB 3 ポートを切り、USB 2.0 で読む (約 27 MB/s)。
+   - USB 2.0 ハブの先のマウスが `EBUSY` で開けない: 帯域割り当ての不足。`CONFIG_USB_EHCI_TT_NEWSCHED=y` で解消。
+   - GPU を 200 MHz から 400 MHz に変更。glmark2 の全画面 (144 Hz、KWin 経由) は 50 → 85-98 FPS、800x600 の窓は 69 → 117 FPS。
+     純正の表は 200-500 MHz が 0.88 V、600 MHz が 0.92 V、675 MHz が 0.98 V。
+   - その後 500 MHz / 0.98 V に変更。500 MHz は純正どおりの 0.88 V だと CPU 全コア負荷中に GPU が固まり (`AS_ACTIVE bit stuck`)、
+     再起動まで戻らない。0.92 V と 0.98 V では同じ試験 (各 24 秒を 2 回) でエラー 0。675 MHz は 0.98 V でも 2 回固まった。600 MHz の全コア負荷は未確認。
+   - AS2115 が SuperSpeed で切断と再接続を繰り返すと、カーネルが init の前で止まる。`usb-storage` をモジュールにし、
+     initramfs がこのブリッジの USB 3 ポートを切ってから読み込む。
+   - **Firefox は GPU で描画する** (WebRender、WebGL 2): GLES 3.0 が必要だが、Debian の Mesa は T720 で 2.0 まで。
+     `tools/mesa-25.0.7-t720-gles3.patch` を当てた Mesa を `/opt/mesa-es3` に置き、`/usr/local/bin/firefox-esr` だけが使う
+     (`PAN_MESA_DEBUG=gl3`)。KDE は Debian の Mesa のまま。スクロール試験 (ロック解除時) は 37 → 45〜53 FPS、
+     CPU 使用率 74 → 30〜56 %、GPU エラー 0。
+     - T720 はテクスチャ入力とロード/ストアが r26/r27 を共有し、レジスタ割り当てに失敗して壊れたシェーダーを出していた。
+     - 4x MSAA は書き出し先の surface stride が未設定で、色と深度が壊れていた。
+     - 制限: 描画先は 1 枚だけ。2 枚目以降への出力 (MRT) は捨てるので、それを使う WebGL 2 のページは正しく映らない。
+   - 圧縮スワップ: zram 1.5 GB (lz4)。Debian 側の `tt01-zram.service` で有効化。
+12. [完了] **CPU の速度** — `drivers/cpufreq/hi3798cv200-cpufreq.c`。以前は Android が残した 1.2 GHz に固定だった。
+   - 0.8 / 1.2 / 1.5 / 1.6 GHz を自動で切り替える。電圧は純正の範囲の上限 (0.87 / 0.99 / 1.10 / 1.15 V)。
+     純正のハードウェア自動調整 (AVS) は使わない。有効にすると 1.5 GHz で 0.96 V まで下がり、実機が停止した。
+   - 1.6 GHz は 40 秒の全コア負荷で計算ミス 0、約 65°C。80°C で自動的に遅くする。
+   - 定格外: 1.7 GHz は `/sys/devices/system/cpu/cpufreq/boost` に 1 を書いたときだけ使う。1.8 GHz は 10 秒の試験に合格、1.85 GHz は計算ミスが出た。
+13. [最終] 自力起動 — 毎回の Android → le1x → kexec をやめる (u-boot/ブートチェーン変更。書き込み前に要再確認)。
 
 ## ドライバ対応状況 (arm64, linux-tt01 の `hi3798cv200-tt01.dts` / `tt01.config`)
 組み込み (実績あり、または標準ドライバ): UART, 有線 LAN, USB, USB ストレージ, USB キーボード/マウス, simpledrm。
@@ -62,16 +88,16 @@ Android を Linux に置換し、**arm64 (AArch64) の mainline Linux で GUI �
 |---|---|---|
 | GPIO, LED | pl061, leds-gpio | gpio12 bit2 = 赤, bit3 = 青, 負論理 |
 | ウォッチドッグ, 再起動 | sp805_wdt | PSCI が無いので `reboot` はこれに依存 |
-| 温度 | hi3798cv200_thermal (自作) | OTP 補正なしで最大 ±15°C ずれる。保護用のトリップ点は無し |
+| 温度 | hi3798cv200_thermal (自作) | OTP 補正なしで最大 ±15°C ずれる。80°C で CPU を遅くする |
 | 赤外線 | ir-hix5hd2 | キーマップ無し |
 | PCIe, Wi-Fi | pcie-histb, rtl8821ae (RTL8812AE) | 実機で `wlan0` が出て、2.4/5 GHz のWPA2 接続・DHCP・往復 64 MB の転送 (MD5 一致) に成功。2.4 GHz で下り約 19 / 上り約 38 Mbit/s。5 GHz は VHT (11ac) で接続すると、AP からの自分宛てデータが一切届かず切断される (他局宛ての VHT80 フレームは復号できる。IQ 較正・BB/RF/AGC 表・広告能力の変更では直らず、原因は未特定)。そのためドライバで VHT を無効にし、11n 40 MHz で使う。これで DHCP、70 秒超の維持、往復 64 MB (MD5 一致、下り約 3 秒、上り約 150 Mbit/s) を確認。チップの省電力 (LPS) は応答が平均 100〜170 ms 遅れるため、`fwlps=0` で無効にして読み込む (平均約 3 ms)。この構成の Image をコールドブートし、5 GHz の自動接続と往復 64 MB (下り約 128 / 上り約 155 Mbit/s) を再確認。リンクが L0s に入ると戻らず設定領域が 0xffffffff になるため、DTS で ASPM を無効化 (`aspm-no-l0s; aspm-no-l1;`) |
 | Bluetooth | btusb + btrtl | 実機でファームウェアの読み込みまで成功 (hci0)。通信は未確認 |
-| GPU | panfrost (Mali-T720) | 実機で描画に成功 (GLES 2.0)。200 MHz 固定 |
+| GPU | panfrost (Mali-T720) | 実機で描画に成功 (GLES 2.0)。500 MHz 固定 |
 | USB 音声 | snd-usb-audio | |
 | HDMI 音声 | snd-hi3798cv200-hdmi (自作) | 48 kHz・16 bit・2ch のみ。実機で `tone` が最後まで再生、CTS 実測 148352 (59.94 Hz の期待値)。音は未確認 (手元のディスプレイが音声非対応)。詳細は [hdmi.md](hdmi.md) |
 | 内蔵 eMMC | dw_mmc-hi3798cv200 | **読み取り専用**。DTS の `read-only` で、内容を変えるコマンドを MMC コア (自作の変更) がすべて拒否する。50 MHz・8 bit SDR。実機で認識し、p1/p3/p11/boot0 がダンプと一致 (約 43 MB/s) |
 
-未対応: SPDIF・アナログ音声, CPU の周波数・電圧制御, USB OTG のデバイス側,
+未対応: SPDIF・アナログ音声, USB OTG のデバイス側,
 ハードウェア乱数, 暗号エンジン, I2C, 汎用 SPI, 2 つ目の LAN (gmac0)。
 SD と NAND は意図的に無効のまま。
 eMMC の拒否は許可リスト方式で、`blockdev --setrw`・`force_ro`・`MMC_IOC_CMD` でも書けない。ただし `/dev/mem` でコントローラを直接操作する場合は防げない。

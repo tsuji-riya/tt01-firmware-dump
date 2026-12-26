@@ -1,0 +1,108 @@
+--- a/src/panfrost/lib/pan_desc.c	2025-05-29 00:20:23.000000000 +0900
++++ b/src/panfrost/lib/pan_desc.c	2026-12-26 05:08:30.470288674 +0900
+@@ -1030,6 +1030,9 @@
+          cfg.color_writeback.base = surf.data;
+          cfg.color_writeback.row_stride =
+             image->layout.slices[level].row_stride;
++         if (pan_image_view_get_nr_samples(rt) > 1)
++            cfg.color_writeback.surface_stride =
++               image->layout.slices[level].surface_stride;
+ 
+          cfg.color_block_format = mod_to_block_fmt(image->layout.modifier);
+          assert(cfg.color_block_format == MALI_BLOCK_FORMAT_LINEAR ||
+@@ -1057,6 +1060,9 @@
+          cfg.zs_write_enable = !fb->zs.discard.z;
+          cfg.zs_writeback.base = surf.data;
+          cfg.zs_writeback.row_stride = image->layout.slices[level].row_stride;
++         if (pan_image_view_get_nr_samples(zs) > 1)
++            cfg.zs_writeback.surface_stride =
++               image->layout.slices[level].surface_stride;
+          cfg.zs_block_format = mod_to_block_fmt(image->layout.modifier);
+          assert(cfg.zs_block_format == MALI_BLOCK_FORMAT_LINEAR ||
+                 cfg.zs_block_format == MALI_BLOCK_FORMAT_TILED_U_INTERLEAVED);
+--- a/src/panfrost/midgard/midgard_ra.c	2025-05-29 00:20:23.000000000 +0900
++++ b/src/panfrost/midgard/midgard_ra.c	2026-12-26 05:09:46.235527084 +0900
+@@ -1233,6 +1233,18 @@
+    do {
+       if (spilled) {
+          signed spill_node = mir_choose_spill_node(ctx, l);
++
++         /* With aliased registers the ones in the way may belong to the other
++          * class that uses them */
++         if (spill_node == -1 &&
++             (ctx->quirks & MIDGARD_INTERPIPE_REG_ALIASING) &&
++             (l->spill_class == REG_CLASS_LDST ||
++              l->spill_class == REG_CLASS_TEXR)) {
++            l->spill_class = l->spill_class == REG_CLASS_LDST ? REG_CLASS_TEXR
++                                                              : REG_CLASS_LDST;
++            spill_node = mir_choose_spill_node(ctx, l);
++         }
++
+          unsigned uniforms = ctx->info->push.count / 4;
+ 
+          /* It's a lot cheaper to demote uniforms to get more
+--- a/src/panfrost/util/lcra.c	2025-05-29 00:20:23.000000000 +0900
++++ b/src/panfrost/util/lcra.c	2026-12-26 05:00:58.897812465 +0900
+@@ -158,12 +158,17 @@
+    return true;
+ }
+ 
+-bool
+-lcra_solve(struct lcra_state *l)
++/* Class 0 is the general purpose one. Its registers may include the few that a
++ * special class is limited to, so it goes second and works around them. */
++
++static bool
++lcra_solve_pass(struct lcra_state *l, bool special)
+ {
+    for (unsigned step = 0; step < l->node_count; ++step) {
+       if (l->solutions[step] != ~0)
+          continue;
++      if ((l->class[step] != 0) != special)
++         continue;
+       if (l->alignment[step] == 0)
+          continue;
+ 
+@@ -204,6 +209,12 @@
+    return true;
+ }
+ 
++bool
++lcra_solve(struct lcra_state *l)
++{
++   return lcra_solve_pass(l, true) && lcra_solve_pass(l, false);
++}
++
+ /* Register spilling is implemented with a cost-benefit system. Costs are set
+  * by the user. Benefits are calculated from the constraints. */
+ 
+--- a/src/gallium/drivers/panfrost/pan_context.c	2025-05-29 00:20:23.000000000 +0900
++++ b/src/gallium/drivers/panfrost/pan_context.c	2026-12-26 04:56:37.969415261 +0900
+@@ -461,6 +461,12 @@
+    struct panfrost_context *ctx = pan_context(pctx);
+ 
+    util_copy_framebuffer_state(&ctx->pipe_framebuffer, fb);
++
++   if (pan_device(pctx->screen)->arch == 4) {
++      for (unsigned i = 1; i < ctx->pipe_framebuffer.nr_cbufs; ++i)
++         pipe_surface_reference(&ctx->pipe_framebuffer.cbufs[i], NULL);
++      ctx->pipe_framebuffer.nr_cbufs = MIN2(ctx->pipe_framebuffer.nr_cbufs, 1);
++   }
+    ctx->batch = NULL;
+ 
+    /* Hot draw call path needs the mask of active render targets */
+--- a/src/gallium/drivers/panfrost/pan_screen.c	2025-05-29 00:20:23.000000000 +0900
++++ b/src/gallium/drivers/panfrost/pan_screen.c	2026-12-26 04:56:37.968489053 +0900
+@@ -589,8 +589,11 @@
+    /* Removed in v9 (Valhall) */
+    caps->depth_clip_disable_separate = dev->arch < 9;
+ 
+-   caps->max_render_targets =
+    caps->fbfetch = has_mrt ? 8 : 1;
++   /* shortcut: v4 has one render target; PAN_MESA_DEBUG=gl3 claims the four that
++    * GLES 3.0 asks for and drops everything but the first. Fine for programs
++    * that use one, a real implementation has to render once per target. */
++   caps->max_render_targets = has_mrt ? 8 : is_gl3 ? 4 : 1;
+    caps->fbfetch_coherent = true;
+ 
+    caps->max_dual_source_render_targets = 1;

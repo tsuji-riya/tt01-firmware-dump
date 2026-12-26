@@ -1,2 +1,5 @@
 files/** filter=lfs diff=lfs merge=lfs -text
 tools/** filter=lfs diff=lfs merge=lfs -text
+# source, readable on GitHub
+tools/*.c !filter !diff !merge text
+tools/*.patch !filter !diff !merge -text
